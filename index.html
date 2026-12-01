@@ -12,21 +12,23 @@
 </head>
 <body>
 
-    <div class="bg-topo border-b border-tema text-xs">
+    <aside aria-label="Controles de acessibilidade" class="bg-topo border-b border-tema text-xs">
         <div class="max-w-6xl mx-auto px-4 py-2 flex flex-wrap items-center justify-between gap-2">
             <span class="font-semibold text-suave flex items-center gap-1">
-                <span class="material-symbols-outlined text-base text-ouro">accessibility_new</span>
-                Acessibilidade Lumina:
+                <span class="material-symbols-outlined text-base text-ouro" aria-hidden="true">accessibility_new</span>
+                Acessibilidade:
             </span>
             <div class="flex flex-wrap gap-2">
-                <button id="btn-tema" onclick="mudarTema()" class="a11y-btn">Modo Claro</button>
-                <button onclick="mudarFonte(-5)" class="a11y-btn">A-</button>
-                <button onclick="mudarFonte(0)" class="a11y-btn">A</button>
-                <button onclick="mudarFonte(5)" class="a11y-btn">A+</button>
-                <button id="btn-contraste" onclick="alternarContraste()" class="a11y-btn">Alto Contraste</button>
+                <button id="btn-tema" onclick="mudarTema()" aria-pressed="false" class="a11y-btn">Modo Claro</button>
+                <div role="group" aria-label="Tamanho da fonte" class="flex gap-1">
+                    <button onclick="mudarFonte(-5)" aria-label="Diminuir fonte" class="a11y-btn">A-</button>
+                    <button onclick="mudarFonte(0)" aria-label="Fonte padrão" class="a11y-btn">A</button>
+                    <button onclick="mudarFonte(5)" aria-label="Aumentar fonte" class="a11y-btn">A+</button>
+                </div>
+                <button id="btn-contraste" onclick="alternarContraste()" aria-pressed="false" class="a11y-btn">Alto Contraste</button>
             </div>
         </div>
-    </div>
+    </aside>
 
     <header class="sticky top-0 z-40 bg-header backdrop-blur border-b border-tema">
         <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-4">
