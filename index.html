@@ -133,12 +133,12 @@
         <section id="catalogo" class="max-w-6xl mx-auto px-4 py-10">
             <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
                 <h2 class="font-titulo text-3xl font-bold">Explorar Catálogo</h2>
-                <div class="flex flex-wrap gap-2">
-                    <button onclick="selecionarAba('todos', this)" class="tab ativo">Todos</button>
-                    <button onclick="selecionarAba('estreias', this)" class="tab">Estreias</button>
-                    <button onclick="selecionarAba('em-breve', this)" class="tab">Em breve</button>
-                    <button onclick="selecionarAba('classicos', this)" class="tab">Clássicos</button>
-                    <button onclick="selecionarAba('watchlist', this)" class="tab">Minha Watchlist</button>
+                <div role="tablist" aria-label="Filtrar filmes por categoria" class="flex flex-wrap gap-2">
+                    <button role="tab" onclick="selecionarAba('todos', this)" class="tab ativo">Todos</button>
+                    <button role="tab" onclick="selecionarAba('estreias', this)" class="tab">Estreias</button>
+                    <button role="tab" onclick="selecionarAba('em-breve', this)" class="tab">Em breve</button>
+                    <button role="tab" onclick="selecionarAba('classicos', this)" class="tab">Clássicos</button>
+                    <button role="tab" onclick="selecionarAba('watchlist', this)" class="tab">Minha Watchlist</button>
                 </div>
             </div>
 
@@ -148,8 +148,8 @@
                 <article class="filme bg-card border border-tema rounded-xl overflow-hidden flex flex-col" data-id="1" data-cat="estreias">
                     <div class="relative aspect-[2/3]">
                         <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=500&q=80" alt="O Silêncio dos Espelhos" loading="lazy" class="w-full h-full object-cover">
-                        <button onclick="favoritar('1', 'O Silêncio dos Espelhos')" data-id="1" class="fav-btn" title="Salvar na Watchlist">
-                            <span class="material-symbols-outlined text-lg">bookmark</span>
+                        <button onclick="favoritar('1', 'O Silêncio dos Espelhos')" data-id="1" class="fav-btn" aria-label="Salvar O Silêncio dos Espelhos na Watchlist">
+                            <span class="material-symbols-outlined text-lg" aria-hidden="true">bookmark</span>
                         </button>
                     </div>
                     <div class="p-4 flex-1 flex flex-col justify-between">
@@ -165,8 +165,8 @@
                 <article class="filme bg-card border border-tema rounded-xl overflow-hidden flex flex-col" data-id="2" data-cat="estreias">
                     <div class="relative aspect-[2/3]">
                         <img src="https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?w=500&q=80" alt="Maré de Cinzas" loading="lazy" class="w-full h-full object-cover">
-                        <button onclick="favoritar('2', 'Maré de Cinzas')" data-id="2" class="fav-btn" title="Salvar na Watchlist">
-                            <span class="material-symbols-outlined text-lg">bookmark</span>
+                        <button onclick="favoritar('2', 'Maré de Cinzas')" data-id="2" class="fav-btn" aria-label="Salvar Maré de Cinzas na Watchlist">
+                            <span class="material-symbols-outlined text-lg" aria-hidden="true">bookmark</span>
                         </button>
                     </div>
                     <div class="p-4 flex-1 flex flex-col justify-between">
@@ -182,8 +182,8 @@
                 <article class="filme bg-card border border-tema rounded-xl overflow-hidden flex flex-col" data-id="3" data-cat="classicos">
                     <div class="relative aspect-[2/3]">
                         <img src="https://images.unsplash.com/photo-1440404653325-ab127d49abc1?w=500&q=80" alt="Sol Noturno" loading="lazy" class="w-full h-full object-cover">
-                        <button onclick="favoritar('3', 'Sol Noturno')" data-id="3" class="fav-btn" title="Salvar na Watchlist">
-                            <span class="material-symbols-outlined text-lg">bookmark</span>
+                        <button onclick="favoritar('3', 'Sol Noturno')" data-id="3" class="fav-btn" aria-label="Salvar Sol Noturno na Watchlist">
+                            <span class="material-symbols-outlined text-lg" aria-hidden="true">bookmark</span>
                         </button>
                     </div>
                     <div class="p-4 flex-1 flex flex-col justify-between">
@@ -199,8 +199,8 @@
                 <article class="filme bg-card border border-tema rounded-xl overflow-hidden flex flex-col" data-id="4" data-cat="em-breve">
                     <div class="relative aspect-[2/3]">
                         <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=500&q=80" alt="O Meridiano Polar" loading="lazy" class="w-full h-full object-cover">
-                        <button onclick="favoritar('4', 'O Meridiano Polar')" data-id="4" class="fav-btn" title="Salvar na Watchlist">
-                            <span class="material-symbols-outlined text-lg">bookmark</span>
+                        <button onclick="favoritar('4', 'O Meridiano Polar')" data-id="4" class="fav-btn" aria-label="Salvar O Meridiano Polar na Watchlist">
+                            <span class="material-symbols-outlined text-lg" aria-hidden="true">bookmark</span>
                         </button>
                     </div>
                     <div class="p-4 flex-1 flex flex-col justify-between">
