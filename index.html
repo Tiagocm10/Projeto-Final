@@ -87,36 +87,36 @@
             </div>
         </section>
 
-        <section id="carrossel" class="max-w-6xl mx-auto px-4 py-12">
+        <section id="carrossel" aria-roledescription="carrossel" aria-label="Mostra Especial e Bastidores" class="max-w-6xl mx-auto px-4 py-12">
             <span class="text-ouro text-xs font-bold uppercase tracking-widest">Galeria Visual</span>
             <h2 class="font-titulo text-3xl font-bold mt-1 mb-6">Mostra Especial &amp; Bastidores</h2>
 
             <div class="relative rounded-2xl overflow-hidden border border-tema">
                 <div id="slides" class="flex transition-transform duration-500">
-                    <div class="min-w-full relative h-[380px]">
+                    <figure class="min-w-full relative h-[380px] m-0">
                         <img src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=1400&q=80" alt="Poltronas" loading="lazy" class="w-full h-full object-cover">
-                        <div class="slide-legenda absolute inset-0 flex flex-col justify-end p-8">
+                        <figcaption class="slide-legenda absolute inset-0 flex flex-col justify-end p-8">
                             <span class="text-ouro text-xs font-bold uppercase">Festival Lumina</span>
                             <h3 class="font-titulo text-2xl md:text-3xl font-bold text-white mt-1">Mostra Internacional de Cinema Autoral</h3>
                             <p class="text-gray-200 text-sm mt-1">Sessões comentadas com diretores convidados e projeção em 4K.</p>
-                        </div>
-                    </div>
-                    <div class="min-w-full relative h-[380px]">
+                        </figcaption>
+                    </figure>
+                    <figure class="min-w-full relative h-[380px] m-0">
                         <img src="https://images.unsplash.com/photo-1478720568477-152d9b164e26?w=1400&q=80" alt="Projetor" loading="lazy" class="w-full h-full object-cover">
-                        <div class="slide-legenda absolute inset-0 flex flex-col justify-end p-8">
+                        <figcaption class="slide-legenda absolute inset-0 flex flex-col justify-end p-8">
                             <span class="text-ouro text-xs font-bold uppercase">Retrospectiva 70mm</span>
                             <h3 class="font-titulo text-2xl md:text-3xl font-bold text-white mt-1">Clássicos Eternos na Tela Grande</h3>
                             <p class="text-gray-200 text-sm mt-1">Revisite obras-primas como Sol Noturno com áudio remasterizado.</p>
-                        </div>
-                    </div>
-                    <div class="min-w-full relative h-[380px]">
+                        </figcaption>
+                    </figure>
+                    <figure class="min-w-full relative h-[380px] m-0">
                         <img src="https://images.unsplash.com/photo-1595769816263-9b910be24d5f?w=1400&q=80" alt="Estreia" loading="lazy" class="w-full h-full object-cover">
-                        <div class="slide-legenda absolute inset-0 flex flex-col justify-end p-8">
+                        <figcaption class="slide-legenda absolute inset-0 flex flex-col justify-end p-8">
                             <span class="text-ouro text-xs font-bold uppercase">Pré-Estreia VIP</span>
                             <h3 class="font-titulo text-2xl md:text-3xl font-bold text-white mt-1">Noite de Gala: O Silêncio dos Espelhos</h3>
                             <p class="text-gray-200 text-sm mt-1">Sessão de abertura com debate exclusivo do elenco.</p>
-                        </div>
-                    </div>
+                        </figcaption>
+                    </figure>
                 </div>
 
                 <button onclick="mudarSlide(-1)" aria-label="Anterior" class="seta-carrossel left-3">‹</button>
