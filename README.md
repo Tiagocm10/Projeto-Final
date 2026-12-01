@@ -1,12 +1,10 @@
 # Projeto-Final
 
-O projeto final consistiu no planejamento, desenvolvimento e documentação de um website completo e responsivo, aplicando conceitos de UI/UX, Heurísticas de Nielsen, Psicologia das Cores e diretrizes de acessibilidade WCAG 2.1.
+Projeto final que consistiu no planejamento, desenvolvimento e documentação de um website completo e responsivo, aplicando conceitos de UI/UX, Heurísticas de Nielsen, Psicologia das Cores e diretrizes de acessibilidade WCAG 2.1.
 
-Para atender ao escopo do projeto, foi desenvolvido o Lumina Cinema, um portal de programação cinematográfica onde os usuários podem explorar filmes em cartaz, filtrar categorias, assistir a prévias e salvar títulos em uma lista pessoal (Watchlist).
+O Lumina Cinema é um portal de programação cinematográfica onde os usuários podem explorar filmes em cartaz, filtrar categorias, assistir a prévias e salvar títulos em uma lista pessoal (Watchlist).
 
-O que foi Implementado
-
-Durante a construção do site, foram desenvolvidos todos os requisitos solicitados na atividade:
+O que foi implementado
 
 Design, Cores e Acessibilidade (WCAG): paleta principal em modo escuro (tons de grafite e dourado) inspirada em salas de cinema, acompanhada de Modo Claro, Alto Contraste e ajuste de tamanho de fonte (A-, A, A+) na barra superior.
 
@@ -20,12 +18,6 @@ Cartões Explicativos e Seção Editorial: blocos informativos sobre a experiên
 
 Login e Formulário de Contato: modal de acesso ao Clube Lumina e seção de contato com campos validados, finalizados por um rodapé institucional.
 
-Tecnologias Utilizadas
+Tecnologias utilizadas
 
-HTML5 (estrutura semântica)
-
-CSS3 e Tailwind CSS (estilização, variáveis de tema e responsividade)
-
-JavaScript (interatividade, filtros, carrossel, modais e localStorage)
-
-Google Fonts e Material Symbols (tipografia e ícones)
+HTML5 para estrutura semântica, CSS3 e Tailwind CSS para estilização, variáveis de tema e responsividade, JavaScript para interatividade, filtros, carrossel, modais e localStorage, e Google Fonts e Material Symbols para tipografia e ícones.
