@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Lumina Cinema | A Experiência da Sétima Arte</title>
 
-    <!-- Fontes, Ícones e Tailwind CSS -->
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
@@ -13,7 +12,6 @@
 </head>
 <body>
 
-    <!-- PRINT 1: BARRA DE ACESSIBILIDADE -->
     <div class="bg-topo border-b border-tema text-xs">
         <div class="max-w-6xl mx-auto px-4 py-2 flex flex-wrap items-center justify-between gap-2">
             <span class="font-semibold text-suave flex items-center gap-1">
@@ -30,7 +28,6 @@
         </div>
     </div>
 
-    <!-- PRINT 1: CABEÇALHO FIXO -->
     <header class="sticky top-0 z-40 bg-header backdrop-blur border-b border-tema">
         <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-4">
             <a href="#inicio" class="text-ouro font-titulo text-xl font-bold tracking-wider flex items-center gap-2">
@@ -64,7 +61,6 @@
     </header>
 
     <main id="inicio">
-        <!-- PRINT 1: BANNER PRINCIPAL (HERO) -->
         <section class="relative min-h-[520px] flex items-center overflow-hidden">
             <img src="https://images.unsplash.com/photo-1440404653325-ab127d49abc1?w=1600&q=80" alt="Sala de cinema"
                 class="absolute inset-0 w-full h-full object-cover opacity-30">
@@ -89,34 +85,30 @@
             </div>
         </section>
 
-        <!-- PRINT 2: CARROSSEL DE IMAGENS -->
         <section id="carrossel" class="max-w-6xl mx-auto px-4 py-12">
             <span class="text-ouro text-xs font-bold uppercase tracking-widest">Galeria Visual</span>
             <h2 class="font-titulo text-3xl font-bold mt-1 mb-6">Mostra Especial &amp; Bastidores</h2>
 
             <div class="relative rounded-2xl overflow-hidden border border-tema">
                 <div id="slides" class="flex transition-transform duration-500">
-                    <!-- Slide 1 -->
                     <div class="min-w-full relative h-[380px]">
-                        <img src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=1400&q=80" alt="Poltronas" class="w-full h-full object-cover">
+                        <img src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=1400&q=80" alt="Poltronas" loading="lazy" class="w-full h-full object-cover">
                         <div class="slide-legenda absolute inset-0 flex flex-col justify-end p-8">
                             <span class="text-ouro text-xs font-bold uppercase">Festival Lumina</span>
                             <h3 class="font-titulo text-2xl md:text-3xl font-bold text-white mt-1">Mostra Internacional de Cinema Autoral</h3>
                             <p class="text-gray-200 text-sm mt-1">Sessões comentadas com diretores convidados e projeção em 4K.</p>
                         </div>
                     </div>
-                    <!-- Slide 2 -->
                     <div class="min-w-full relative h-[380px]">
-                        <img src="https://images.unsplash.com/photo-1478720568477-152d9b164e26?w=1400&q=80" alt="Projetor" class="w-full h-full object-cover">
+                        <img src="https://images.unsplash.com/photo-1478720568477-152d9b164e26?w=1400&q=80" alt="Projetor" loading="lazy" class="w-full h-full object-cover">
                         <div class="slide-legenda absolute inset-0 flex flex-col justify-end p-8">
                             <span class="text-ouro text-xs font-bold uppercase">Retrospectiva 70mm</span>
                             <h3 class="font-titulo text-2xl md:text-3xl font-bold text-white mt-1">Clássicos Eternos na Tela Grande</h3>
                             <p class="text-gray-200 text-sm mt-1">Revisite obras-primas como Sol Noturno com áudio remasterizado.</p>
                         </div>
                     </div>
-                    <!-- Slide 3 -->
                     <div class="min-w-full relative h-[380px]">
-                        <img src="https://images.unsplash.com/photo-1595769816263-9b910be24d5f?w=1400&q=80" alt="Estreia" class="w-full h-full object-cover">
+                        <img src="https://images.unsplash.com/photo-1595769816263-9b910be24d5f?w=1400&q=80" alt="Estreia" loading="lazy" class="w-full h-full object-cover">
                         <div class="slide-legenda absolute inset-0 flex flex-col justify-end p-8">
                             <span class="text-ouro text-xs font-bold uppercase">Pré-Estreia VIP</span>
                             <h3 class="font-titulo text-2xl md:text-3xl font-bold text-white mt-1">Noite de Gala: O Silêncio dos Espelhos</h3>
@@ -125,11 +117,9 @@
                     </div>
                 </div>
 
-                <!-- Setas -->
                 <button onclick="mudarSlide(-1)" aria-label="Anterior" class="seta-carrossel left-3">‹</button>
                 <button onclick="mudarSlide(1)" aria-label="Próximo" class="seta-carrossel right-3">›</button>
 
-                <!-- Marcadores Inferiores -->
                 <div class="absolute bottom-4 right-5 flex gap-2">
                     <button onclick="irParaSlide(0)" class="dot ativo" aria-label="Slide 1"></button>
                     <button onclick="irParaSlide(1)" class="dot" aria-label="Slide 2"></button>
@@ -138,7 +128,6 @@
             </div>
         </section>
 
-        <!-- PRINT 3: ABAS DE FILTRO E CARTÕES DE FILMES -->
         <section id="catalogo" class="max-w-6xl mx-auto px-4 py-10">
             <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
                 <h2 class="font-titulo text-3xl font-bold">Explorar Catálogo</h2>
@@ -154,10 +143,9 @@
             <p class="text-sm text-suave mb-6">Exibindo <strong id="total-filmes" class="text-ouro">4</strong> filme(s)</p>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-                <!-- Filme 1 -->
                 <article class="filme bg-card border border-tema rounded-xl overflow-hidden flex flex-col" data-id="1" data-cat="estreias">
                     <div class="relative aspect-[2/3]">
-                        <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=500&q=80" alt="O Silêncio dos Espelhos" class="w-full h-full object-cover">
+                        <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=500&q=80" alt="O Silêncio dos Espelhos" loading="lazy" class="w-full h-full object-cover">
                         <button onclick="favoritar('1', 'O Silêncio dos Espelhos')" data-id="1" class="fav-btn" title="Salvar na Watchlist">
                             <span class="material-symbols-outlined text-lg">bookmark</span>
                         </button>
@@ -172,10 +160,9 @@
                     </div>
                 </article>
 
-                <!-- Filme 2 -->
                 <article class="filme bg-card border border-tema rounded-xl overflow-hidden flex flex-col" data-id="2" data-cat="estreias">
                     <div class="relative aspect-[2/3]">
-                        <img src="https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?w=500&q=80" alt="Maré de Cinzas" class="w-full h-full object-cover">
+                        <img src="https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?w=500&q=80" alt="Maré de Cinzas" loading="lazy" class="w-full h-full object-cover">
                         <button onclick="favoritar('2', 'Maré de Cinzas')" data-id="2" class="fav-btn" title="Salvar na Watchlist">
                             <span class="material-symbols-outlined text-lg">bookmark</span>
                         </button>
@@ -190,10 +177,9 @@
                     </div>
                 </article>
 
-                <!-- Filme 3 -->
                 <article class="filme bg-card border border-tema rounded-xl overflow-hidden flex flex-col" data-id="3" data-cat="classicos">
                     <div class="relative aspect-[2/3]">
-                        <img src="https://images.unsplash.com/photo-1440404653325-ab127d49abc1?w=500&q=80" alt="Sol Noturno" class="w-full h-full object-cover">
+                        <img src="https://images.unsplash.com/photo-1440404653325-ab127d49abc1?w=500&q=80" alt="Sol Noturno" loading="lazy" class="w-full h-full object-cover">
                         <button onclick="favoritar('3', 'Sol Noturno')" data-id="3" class="fav-btn" title="Salvar na Watchlist">
                             <span class="material-symbols-outlined text-lg">bookmark</span>
                         </button>
@@ -208,10 +194,9 @@
                     </div>
                 </article>
 
-                <!-- Filme 4 -->
                 <article class="filme bg-card border border-tema rounded-xl overflow-hidden flex flex-col" data-id="4" data-cat="em-breve">
                     <div class="relative aspect-[2/3]">
-                        <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=500&q=80" alt="O Meridiano Polar" class="w-full h-full object-cover">
+                        <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=500&q=80" alt="O Meridiano Polar" loading="lazy" class="w-full h-full object-cover">
                         <button onclick="favoritar('4', 'O Meridiano Polar')" data-id="4" class="fav-btn" title="Salvar na Watchlist">
                             <span class="material-symbols-outlined text-lg">bookmark</span>
                         </button>
@@ -230,7 +215,6 @@
             <p id="vazio" class="hidden text-center text-suave py-10">Nenhum filme encontrado para este filtro.</p>
         </section>
 
-        <!-- PRINT 4: CARTÕES EXPLICATIVOS E SEÇÃO EDITORIAL -->
         <section id="diferenciais" class="bg-topo border-y border-tema py-16 px-4">
             <div class="max-w-6xl mx-auto">
                 <h2 class="font-titulo text-3xl font-bold text-center mb-10">Por que escolher o Lumina Cinema?</h2>
@@ -252,7 +236,6 @@
                     </div>
                 </div>
 
-                <!-- Seção Editorial -->
                 <div class="max-w-3xl mx-auto text-center mt-16 pt-12 border-t border-tema">
                     <span class="text-ouro text-xs font-bold uppercase tracking-widest">Editorial Lumina</span>
                     <blockquote class="font-titulo text-2xl md:text-3xl font-bold mt-4">
@@ -263,7 +246,6 @@
             </div>
         </section>
 
-        <!-- PRINT 5: FORMULÁRIO DE CONTATO -->
         <section id="contato" class="max-w-6xl mx-auto px-4 py-16 grid md:grid-cols-2 gap-10 items-start">
             <div>
                 <span class="text-ouro text-xs font-bold uppercase tracking-widest">Atendimento</span>
@@ -305,7 +287,6 @@
         </section>
     </main>
 
-    <!-- MODAL DE TRAILER -->
     <div id="modal-trailer" class="modal">
         <div class="bg-card border border-tema rounded-2xl p-6 max-w-lg w-full text-center">
             <div class="flex justify-between items-center border-b border-tema pb-3 mb-4">
@@ -317,7 +298,6 @@
         </div>
     </div>
 
-    <!-- PRINT 6: MODAL DE LOGIN (CLUBE LUMINA) -->
     <div id="modal-login" class="modal">
         <div class="bg-card border border-tema rounded-2xl p-6 max-w-md w-full">
             <div class="flex justify-between items-center mb-4">
@@ -344,13 +324,11 @@
         </div>
     </div>
 
-    <!-- NOTIFICAÇÃO TOAST -->
     <div id="toast" class="toast bg-card border border-tema shadow-xl">
         <span class="material-symbols-outlined text-ouro">check_circle</span>
         <span id="toast-msg" class="text-sm font-semibold">Atualizado!</span>
     </div>
 
-    <!-- PRINT 5: RODAPÉ -->
     <footer class="bg-topo border-t border-tema py-8 px-4 text-sm">
         <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
             <div>
