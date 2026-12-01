@@ -1,42 +1,63 @@
+<!-- Declara que o documento usa HTML5 e define o idioma como português do Brasil -->
 <!DOCTYPE html>
 <html lang="pt-BR">
+
+<!-- Cabeçalho técnico da página: configurações, título e importação de fontes/estilos -->
 <head>
+    <!-- Define a codificação de caracteres (permite acentos e ç corretamente) -->
     <meta charset="UTF-8">
+    <!-- Garante que o layout se adapte ao tamanho da tela de celulares e tablets -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Título exibido na aba do navegador -->
     <title>Lumina Cinema | A Experiência da Sétima Arte</title>
 
+    <!-- Importa as fontes Manrope (textos) e Space Grotesk (títulos) do Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+    <!-- Importa a biblioteca de ícones Material Symbols do Google -->
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
+    <!-- Carrega o framework Tailwind CSS via CDN para classes utilitárias de layout -->
     <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Vincula a folha de estilos personalizada com as variáveis de tema e cores -->
     <link rel="stylesheet" href="projeto.css">
 </head>
+
+<!-- Corpo principal da página: todo o conteúdo visível ao usuário -->
 <body>
 
+    <!-- Barra superior de acessibilidade (WCAG 2.1): temas, contraste e tamanho de fonte -->
     <aside aria-label="Controles de acessibilidade" class="bg-topo border-b border-tema text-xs">
         <div class="max-w-6xl mx-auto px-4 py-2 flex flex-wrap items-center justify-between gap-2">
+            <!-- Rótulo da barra com ícone de acessibilidade -->
             <span class="font-semibold text-suave flex items-center gap-1">
                 <span class="material-symbols-outlined text-base text-ouro" aria-hidden="true">accessibility_new</span>
                 Acessibilidade:
             </span>
+            <!-- Grupo de botões interativos acionados via JavaScript -->
             <div class="flex flex-wrap gap-2">
+                <!-- Alterna entre Modo Escuro e Modo Claro -->
                 <button id="btn-tema" onclick="mudarTema()" aria-pressed="false" class="a11y-btn">Modo Claro</button>
+                <!-- Controles para diminuir, resetar ou aumentar a fonte do site -->
                 <div role="group" aria-label="Tamanho da fonte" class="flex gap-1">
                     <button onclick="mudarFonte(-5)" aria-label="Diminuir fonte" class="a11y-btn">A-</button>
                     <button onclick="mudarFonte(0)" aria-label="Fonte padrão" class="a11y-btn">A</button>
                     <button onclick="mudarFonte(5)" aria-label="Aumentar fonte" class="a11y-btn">A+</button>
                 </div>
+                <!-- Ativa ou desativa o modo de Alto Contraste -->
                 <button id="btn-contraste" onclick="alternarContraste()" aria-pressed="false" class="a11y-btn">Alto Contraste</button>
             </div>
         </div>
     </aside>
 
+    <!-- Cabeçalho fixo no topo (sticky) com logotipo, menu, busca, watchlist e login -->
     <header class="sticky top-0 z-40 bg-header backdrop-blur border-b border-tema">
         <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-4">
+            <!-- Logotipo clicável que retorna ao topo da página -->
             <a href="#inicio" class="text-ouro font-titulo text-xl font-bold tracking-wider flex items-center gap-2">
                 <span class="material-symbols-outlined" aria-hidden="true">movie_filter</span>
                 LUMINA CINEMA
             </a>
 
+            <!-- Menu de navegação por âncoras internas (oculto em telas muito pequenas) -->
             <nav aria-label="Navegação principal" class="hidden md:flex gap-6 text-sm font-semibold">
                 <a href="#inicio" class="hover:text-ouro">Início</a>
                 <a href="#carrossel" class="hover:text-ouro">Destaques</a>
@@ -45,15 +66,19 @@
                 <a href="#contato" class="hover:text-ouro">Contato</a>
             </nav>
 
+            <!-- Barra de ferramentas do usuário: pesquisa, contador de salvos e botão de login -->
             <div class="flex items-center gap-3">
+                <!-- Campo de busca que filtra os filmes em tempo real enquanto o usuário digita -->
                 <input id="busca" oninput="filtrarFilmes()" type="search" aria-label="Buscar filmes" placeholder="Buscar filmes..."
                     class="bg-card border border-tema rounded-full px-3 py-1.5 text-sm w-36 sm:w-48 outline-none">
 
+                <!-- Indicador numérico de quantos filmes estão salvos na Watchlist -->
                 <span aria-label="Filmes salvos na watchlist" class="bg-card border border-tema rounded-full px-3 py-1 text-xs font-bold flex items-center gap-1">
                     <span class="material-symbols-outlined text-ouro text-sm" aria-hidden="true">bookmark</span>
                     <span id="contador">0</span>
                 </span>
 
+                <!-- Botão que abre o modal de acesso ao Clube Lumina -->
                 <button onclick="abrirModal('modal-login')" class="btn-ouro px-4 py-1.5 rounded-full text-sm font-bold flex items-center gap-1">
                     <span class="material-symbols-outlined text-base" aria-hidden="true">person</span>
                     <span id="user-label">Entrar</span>
@@ -62,12 +87,18 @@
         </div>
     </header>
 
+    <!-- Conteúdo principal da página -->
     <main id="inicio">
+
+        <!-- Seção Hero: banner principal de destaque da semana com imagem de fundo e botões de ação -->
         <section class="relative min-h-[520px] flex items-center overflow-hidden">
+            <!-- Imagem de fundo da sala de cinema com opacidade reduzida -->
             <img src="https://images.unsplash.com/photo-1440404653325-ab127d49abc1?w=1600&q=80" alt="Sala de cinema"
                 class="absolute inset-0 w-full h-full object-cover opacity-30">
+            <!-- Camada de gradiente para garantir contraste e leitura do texto sobre a foto -->
             <div class="hero-gradiente absolute inset-0"></div>
 
+            <!-- Informações do filme em destaque: selo, título, ficha técnica, sinopse e botões -->
             <div class="relative z-10 max-w-6xl mx-auto w-full px-4 py-16 space-y-4">
                 <span class="text-ouro uppercase tracking-widest text-xs font-bold">● Destaque da Semana • Sessão IMAX</span>
                 <h1 class="font-titulo text-4xl sm:text-6xl font-bold max-w-2xl">Chronos: O Fim do Silêncio</h1>
@@ -76,6 +107,7 @@
                     Em uma estação no deserto de Atacama, astrofísicos captam uma frequência que altera a percepção do tempo humano.
                 </p>
 
+                <!-- Botões para ir ao catálogo ou abrir o modal do trailer -->
                 <div class="flex flex-wrap gap-3 pt-3">
                     <a href="#catalogo" class="btn-ouro px-6 py-3 rounded-lg font-bold inline-flex items-center gap-2">
                         <span class="material-symbols-outlined" aria-hidden="true">local_movies</span> Ver filmes em cartaz
@@ -87,12 +119,16 @@
             </div>
         </section>
 
+        <!-- Seção Carrossel: galeria deslizante com mostras especiais, setas e indicadores -->
         <section id="carrossel" aria-roledescription="carrossel" aria-label="Mostra Especial e Bastidores" class="max-w-6xl mx-auto px-4 py-12">
             <span class="text-ouro text-xs font-bold uppercase tracking-widest">Galeria Visual</span>
             <h2 class="font-titulo text-3xl font-bold mt-1 mb-6">Mostra Especial &amp; Bastidores</h2>
 
+            <!-- Container externo que oculta os slides fora da área visível -->
             <div class="relative rounded-2xl overflow-hidden border border-tema">
+                <!-- Faixa flexível que se desloca horizontalmente via JavaScript -->
                 <div id="slides" class="flex transition-transform duration-500">
+                    <!-- Slide 1: Festival Lumina -->
                     <figure class="min-w-full relative h-[380px] m-0">
                         <img src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=1400&q=80" alt="Poltronas" loading="lazy" class="w-full h-full object-cover">
                         <figcaption class="slide-legenda absolute inset-0 flex flex-col justify-end p-8">
@@ -101,6 +137,7 @@
                             <p class="text-gray-200 text-sm mt-1">Sessões comentadas com diretores convidados e projeção em 4K.</p>
                         </figcaption>
                     </figure>
+                    <!-- Slide 2: Retrospectiva 70mm -->
                     <figure class="min-w-full relative h-[380px] m-0">
                         <img src="https://images.unsplash.com/photo-1478720568477-152d9b164e26?w=1400&q=80" alt="Projetor" loading="lazy" class="w-full h-full object-cover">
                         <figcaption class="slide-legenda absolute inset-0 flex flex-col justify-end p-8">
@@ -109,6 +146,7 @@
                             <p class="text-gray-200 text-sm mt-1">Revisite obras-primas como Sol Noturno com áudio remasterizado.</p>
                         </figcaption>
                     </figure>
+                    <!-- Slide 3: Pré-Estreia VIP -->
                     <figure class="min-w-full relative h-[380px] m-0">
                         <img src="https://images.unsplash.com/photo-1595769816263-9b910be24d5f?w=1400&q=80" alt="Estreia" loading="lazy" class="w-full h-full object-cover">
                         <figcaption class="slide-legenda absolute inset-0 flex flex-col justify-end p-8">
@@ -119,9 +157,11 @@
                     </figure>
                 </div>
 
+                <!-- Botões laterais de navegação anterior e próximo -->
                 <button onclick="mudarSlide(-1)" aria-label="Anterior" class="seta-carrossel left-3">‹</button>
                 <button onclick="mudarSlide(1)" aria-label="Próximo" class="seta-carrossel right-3">›</button>
 
+                <!-- Pontos indicadores da posição atual do slide -->
                 <div class="absolute bottom-4 right-5 flex gap-2">
                     <button onclick="irParaSlide(0)" class="dot ativo" aria-label="Slide 1"></button>
                     <button onclick="irParaSlide(1)" class="dot" aria-label="Slide 2"></button>
@@ -130,7 +170,9 @@
             </div>
         </section>
 
+        <!-- Seção Catálogo: abas de categoria, contador dinâmico e grade de cartões de filmes -->
         <section id="catalogo" class="max-w-6xl mx-auto px-4 py-10">
+            <!-- Cabeçalho da seção com abas de filtragem -->
             <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
                 <h2 class="font-titulo text-3xl font-bold">Explorar Catálogo</h2>
                 <div role="tablist" aria-label="Filtrar filmes por categoria" class="flex flex-wrap gap-2">
@@ -142,12 +184,16 @@
                 </div>
             </div>
 
+            <!-- Contador atualizado automaticamente conforme os filtros aplicados -->
             <p class="text-sm text-suave mb-6">Exibindo <strong id="total-filmes" class="text-ouro">4</strong> filme(s)</p>
 
+            <!-- Grade responsiva (1 coluna no celular, 2 no tablet, 4 no desktop) -->
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Cartão de Filme 1 (Estreia) -->
                 <article class="filme bg-card border border-tema rounded-xl overflow-hidden flex flex-col" data-id="1" data-cat="estreias">
                     <div class="relative aspect-[2/3]">
                         <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=500&q=80" alt="O Silêncio dos Espelhos" loading="lazy" class="w-full h-full object-cover">
+                        <!-- Botão que salva ou remove o filme da Watchlist no localStorage -->
                         <button onclick="favoritar('1', 'O Silêncio dos Espelhos')" data-id="1" class="fav-btn" aria-label="Salvar O Silêncio dos Espelhos na Watchlist">
                             <span class="material-symbols-outlined text-lg" aria-hidden="true">bookmark</span>
                         </button>
@@ -162,6 +208,7 @@
                     </div>
                 </article>
 
+                <!-- Cartão de Filme 2 (Estreia) -->
                 <article class="filme bg-card border border-tema rounded-xl overflow-hidden flex flex-col" data-id="2" data-cat="estreias">
                     <div class="relative aspect-[2/3]">
                         <img src="https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?w=500&q=80" alt="Maré de Cinzas" loading="lazy" class="w-full h-full object-cover">
@@ -179,6 +226,7 @@
                     </div>
                 </article>
 
+                <!-- Cartão de Filme 3 (Clássico) -->
                 <article class="filme bg-card border border-tema rounded-xl overflow-hidden flex flex-col" data-id="3" data-cat="classicos">
                     <div class="relative aspect-[2/3]">
                         <img src="https://images.unsplash.com/photo-1440404653325-ab127d49abc1?w=500&q=80" alt="Sol Noturno" loading="lazy" class="w-full h-full object-cover">
@@ -196,6 +244,7 @@
                     </div>
                 </article>
 
+                <!-- Cartão de Filme 4 (Em Breve) -->
                 <article class="filme bg-card border border-tema rounded-xl overflow-hidden flex flex-col" data-id="4" data-cat="em-breve">
                     <div class="relative aspect-[2/3]">
                         <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=500&q=80" alt="O Meridiano Polar" loading="lazy" class="w-full h-full object-cover">
@@ -214,12 +263,15 @@
                 </article>
             </div>
 
+            <!-- Mensagem exibida apenas quando nenhum filme corresponde à busca ou aba -->
             <p id="vazio" class="hidden text-center text-suave py-10">Nenhum filme encontrado para este filtro.</p>
         </section>
 
+        <!-- Seção Diferenciais e Editorial: blocos explicativos de tecnologia e citação -->
         <section id="diferenciais" class="bg-topo border-y border-tema py-16 px-4">
             <div class="max-w-6xl mx-auto">
                 <h2 class="font-titulo text-3xl font-bold text-center mb-10">Por que escolher o Lumina Cinema?</h2>
+                <!-- Lista em 3 colunas com os diferenciais técnicos do cinema -->
                 <ul class="grid md:grid-cols-3 gap-6">
                     <li class="bg-card border border-tema p-6 rounded-xl">
                         <span class="material-symbols-outlined text-ouro text-3xl" aria-hidden="true">4k</span>
@@ -238,6 +290,7 @@
                     </li>
                 </ul>
 
+                <!-- Bloco editorial com citação reflexiva sobre cinema -->
                 <figure class="max-w-3xl mx-auto text-center mt-16 pt-12 border-t border-tema">
                     <span class="text-ouro text-xs font-bold uppercase tracking-widest">Editorial Lumina</span>
                     <blockquote class="font-titulo text-2xl md:text-3xl font-bold mt-4">
@@ -250,7 +303,9 @@
             </div>
         </section>
 
+        <!-- Seção Contato: informações institucionais à esquerda e formulário validado à direita -->
         <section id="contato" class="max-w-6xl mx-auto px-4 py-16 grid md:grid-cols-2 gap-10 items-start">
+            <!-- Dados de localização, e-mail e horário de funcionamento -->
             <div>
                 <span class="text-ouro text-xs font-bold uppercase tracking-widest">Atendimento</span>
                 <h2 class="font-titulo text-3xl font-bold mt-2">Fale com o Lumina Cinema</h2>
@@ -264,6 +319,7 @@
                 </ul>
             </div>
 
+            <!-- Formulário com validação nativa (required) e tratamento de envio via JavaScript -->
             <form onsubmit="enviarContato(event)" class="bg-card border border-tema p-6 rounded-2xl space-y-4">
                 <div>
                     <label class="block text-xs font-bold uppercase mb-1">Nome Completo *</label>
@@ -291,6 +347,7 @@
         </section>
     </main>
 
+    <!-- Modal de Trailer: janela sobreposta aberta ao clicar em "Ver Trailer" -->
     <div id="modal-trailer" class="modal">
         <div class="bg-card border border-tema rounded-2xl p-6 max-w-lg w-full text-center">
             <div class="flex justify-between items-center border-b border-tema pb-3 mb-4">
@@ -302,6 +359,7 @@
         </div>
     </div>
 
+    <!-- Modal de Login: janela para acesso ao Clube Lumina com opção de mostrar/ocultar senha -->
     <div id="modal-login" class="modal">
         <div class="bg-card border border-tema rounded-2xl p-6 max-w-md w-full">
             <div class="flex justify-between items-center mb-4">
@@ -328,11 +386,13 @@
         </div>
     </div>
 
+    <!-- Notificação Toast: aviso flutuante de confirmação (Watchlist, login, contato e temas) -->
     <div id="toast" class="toast bg-card border border-tema shadow-xl">
         <span class="material-symbols-outlined text-ouro">check_circle</span>
         <span id="toast-msg" class="text-sm font-semibold">Atualizado!</span>
     </div>
 
+    <!-- Rodapé institucional com selo WCAG, links rápidos e créditos do autor -->
     <footer class="bg-topo border-t border-tema py-8 px-4 text-sm">
         <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
             <div>
@@ -349,6 +409,7 @@
         </div>
     </footer>
 
+    <!-- Importa o arquivo JavaScript responsável por toda a interatividade do portal -->
     <script src="projeto.js"></script>
 </body>
 </html>
